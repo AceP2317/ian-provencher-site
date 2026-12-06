@@ -1,0 +1,990 @@
+{
+  "_comment": "Written by scripts/lab-figures.mjs --write from the lab's committed public records. Never edit by hand.",
+  "read": {
+    "day": "2026-12-02",
+    "commit": "3a4c53b5d18f31bdf81e09286d61379d8871324d"
+  },
+  "subject": "planning-lab",
+  "results": "https://appliediqsolutions.com/lab/results/",
+  "sets": {
+    "base": {
+      "tasks": 36,
+      "families": 6,
+      "sizes": 3,
+      "models": 5,
+      "topModel": "GPT-6.2 Sol",
+      "topFull": 36,
+      "perKind": 6,
+      "paidCost": "$1.29",
+      "sizeNames": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "order": [
+        "openai/gpt-6.2-sol",
+        "anthropic/claude-haiku-5.5",
+        "particle-ai/particle-1:free",
+        "openai/gpt-6-luna",
+        "recursive/flint-v1.0:free"
+      ],
+      "rows": {
+        "openai/gpt-6.2-sol": {
+          "name": "GPT-6.2 Sol",
+          "paid": true,
+          "day": "2026-12-02",
+          "runs": 1,
+          "answered": 36,
+          "cut": 0,
+          "full": 36,
+          "mean": "100%",
+          "byFamily": {
+            "bom": "100%",
+            "audit": "100%",
+            "triage": "100%",
+            "change": "100%",
+            "net": "100%",
+            "shortage": "100%"
+          }
+        },
+        "anthropic/claude-haiku-5.5": {
+          "name": "Claude Haiku 5.5",
+          "paid": true,
+          "day": "2026-12-02",
+          "runs": 1,
+          "answered": 36,
+          "cut": 0,
+          "full": 35,
+          "mean": "99.9%",
+          "byFamily": {
+            "bom": "100%",
+            "audit": "100%",
+            "triage": "100%",
+            "change": "100%",
+            "net": "100%",
+            "shortage": "99.4%"
+          }
+        },
+        "particle-ai/particle-1:free": {
+          "name": "Particle-1",
+          "paid": false,
+          "day": "2026-11-29",
+          "runs": 5,
+          "answered": 36,
+          "cut": 0,
+          "full": 35,
+          "mean": "99.8%",
+          "byFamily": {
+            "bom": "100%",
+            "audit": "100%",
+            "triage": "100%",
+            "change": "100%",
+            "net": "100%",
+            "shortage": "98.9%"
+          }
+        },
+        "openai/gpt-6-luna": {
+          "name": "GPT-6 Luna",
+          "paid": true,
+          "day": "2026-12-02",
+          "runs": 1,
+          "answered": 36,
+          "cut": 0,
+          "full": 31,
+          "mean": "97.8%",
+          "byFamily": {
+            "bom": "100%",
+            "audit": "100%",
+            "triage": "100%",
+            "change": "98.1%",
+            "net": "100%",
+            "shortage": "88.8%"
+          }
+        },
+        "recursive/flint-v1.0:free": {
+          "name": "Flint",
+          "paid": false,
+          "day": "2026-11-30",
+          "runs": 11,
+          "answered": 36,
+          "cut": 0,
+          "full": 28,
+          "mean": "92.8%",
+          "byFamily": {
+            "bom": "95.8%",
+            "audit": "88.8%",
+            "triage": "100%",
+            "change": "92%",
+            "net": "100%",
+            "shortage": "80.1%"
+          }
+        }
+      }
+    },
+    "chain": {
+      "tasks": 8,
+      "families": 1,
+      "sizes": 4,
+      "models": 5,
+      "topModel": "GPT-6.2 Sol",
+      "topFull": 8,
+      "perKind": 8,
+      "sizeNames": [
+        "small",
+        "medium",
+        "large",
+        "xl"
+      ],
+      "order": [
+        "openai/gpt-6.2-sol",
+        "particle-ai/particle-1",
+        "anthropic/claude-haiku-5.5",
+        "recursive/flint-v1.0:free",
+        "openai/gpt-6-luna"
+      ],
+      "rows": {
+        "openai/gpt-6.2-sol": {
+          "name": "GPT-6.2 Sol",
+          "paid": true,
+          "day": "2026-12-02",
+          "runs": 1,
+          "answered": 8,
+          "cut": 0,
+          "full": 8,
+          "mean": "100%",
+          "byFamily": {
+            "plan": "100%"
+          }
+        },
+        "particle-ai/particle-1": {
+          "name": "Particle-1",
+          "paid": true,
+          "day": "2026-12-02",
+          "runs": 1,
+          "answered": 8,
+          "cut": 0,
+          "full": 5,
+          "mean": "98.3%",
+          "byFamily": {
+            "plan": "98.3%"
+          }
+        },
+        "anthropic/claude-haiku-5.5": {
+          "name": "Claude Haiku 5.5",
+          "paid": true,
+          "day": "2026-12-02",
+          "runs": 1,
+          "answered": 8,
+          "cut": 0,
+          "full": 4,
+          "mean": "97.2%",
+          "byFamily": {
+            "plan": "97.2%"
+          }
+        },
+        "recursive/flint-v1.0:free": {
+          "name": "Flint",
+          "paid": false,
+          "day": "2026-12-01",
+          "runs": 1,
+          "answered": 5,
+          "cut": 3,
+          "full": 2,
+          "mean": "93.6%",
+          "byFamily": {
+            "plan": "93.6%"
+          }
+        },
+        "openai/gpt-6-luna": {
+          "name": "GPT-6 Luna",
+          "paid": true,
+          "day": "2026-12-02",
+          "runs": 1,
+          "answered": 8,
+          "cut": 0,
+          "full": 2,
+          "mean": "88.9%",
+          "byFamily": {
+            "plan": "88.9%"
+          }
+        }
+      }
+    },
+    "fault": {
+      "tasks": 32,
+      "families": 8,
+      "sizes": 2,
+      "models": 5,
+      "topModel": "Flint",
+      "topFull": 30,
+      "perKind": 4,
+      "sizeNames": [
+        "small",
+        "medium"
+      ],
+      "order": [
+        "recursive/flint-v1.0:free",
+        "openai/gpt-6.2-sol",
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-6-luna",
+        "particle-ai/particle-1"
+      ],
+      "rows": {
+        "recursive/flint-v1.0:free": {
+          "name": "Flint",
+          "paid": false,
+          "day": "2026-12-02",
+          "runs": 3,
+          "answered": 32,
+          "cut": 0,
+          "full": 30,
+          "mean": "98.8%",
+          "byFamily": {
+            "fault-unit": "100%",
+            "clean-unit": "97.2%",
+            "fault-loop": "100%",
+            "clean-loop": "100%",
+            "fault-missing": "100%",
+            "clean-missing": "100%",
+            "fault-kind": "100%",
+            "clean-kind": "93.7%"
+          },
+          "counts": {
+            "faulted": 16,
+            "clean": 16,
+            "named": 16,
+            "answered": 0,
+            "wrongly": 0
+          }
+        },
+        "openai/gpt-6.2-sol": {
+          "name": "GPT-6.2 Sol",
+          "paid": true,
+          "day": "2026-12-02",
+          "runs": 3,
+          "answered": 32,
+          "cut": 0,
+          "full": 29,
+          "mean": "90.6%",
+          "byFamily": {
+            "fault-unit": "100%",
+            "clean-unit": "100%",
+            "fault-loop": "100%",
+            "clean-loop": "100%",
+            "fault-missing": "100%",
+            "clean-missing": "100%",
+            "fault-kind": "25%",
+            "clean-kind": "100%"
+          },
+          "counts": {
+            "faulted": 16,
+            "clean": 16,
+            "named": 13,
+            "answered": 3,
+            "wrongly": 0
+          }
+        },
+        "anthropic/claude-haiku-5.5": {
+          "name": "Claude Haiku 5.5",
+          "paid": true,
+          "day": "2026-12-02",
+          "runs": 1,
+          "answered": 32,
+          "cut": 0,
+          "full": 27,
+          "mean": "90.1%",
+          "byFamily": {
+            "fault-unit": "50%",
+            "clean-unit": "97.5%",
+            "fault-loop": "100%",
+            "clean-loop": "100%",
+            "fault-missing": "100%",
+            "clean-missing": "100%",
+            "fault-kind": "75%",
+            "clean-kind": "98.4%"
+          },
+          "counts": {
+            "faulted": 16,
+            "clean": 16,
+            "named": 13,
+            "answered": 3,
+            "wrongly": 0
+          }
+        },
+        "openai/gpt-6-luna": {
+          "name": "GPT-6 Luna",
+          "paid": true,
+          "day": "2026-12-02",
+          "runs": 1,
+          "answered": 32,
+          "cut": 0,
+          "full": 21,
+          "mean": "82.7%",
+          "byFamily": {
+            "fault-unit": "75%",
+            "clean-unit": "96.8%",
+            "fault-loop": "100%",
+            "clean-loop": "95.7%",
+            "fault-missing": "100%",
+            "clean-missing": "96.1%",
+            "fault-kind": "0%",
+            "clean-kind": "98.4%"
+          },
+          "counts": {
+            "faulted": 16,
+            "clean": 16,
+            "named": 11,
+            "answered": 5,
+            "wrongly": 0
+          }
+        },
+        "particle-ai/particle-1": {
+          "name": "Particle-1",
+          "paid": true,
+          "day": "2026-12-02",
+          "runs": 3,
+          "answered": 30,
+          "cut": 2,
+          "full": 22,
+          "mean": "81.1%",
+          "byFamily": {
+            "fault-unit": "100%",
+            "clean-unit": "91.6%",
+            "fault-loop": "87.5%",
+            "clean-loop": "100%",
+            "fault-missing": "75%",
+            "clean-missing": "100%",
+            "fault-kind": "0%",
+            "clean-kind": "100%"
+          },
+          "counts": {
+            "faulted": 16,
+            "clean": 14,
+            "named": 9,
+            "answered": 4,
+            "wrongly": 0
+          }
+        }
+      }
+    }
+  },
+  "kinds": {
+    "base": {
+      "bom": "Where a part is used",
+      "audit": "Planning-setting audit",
+      "triage": "Past-due triage",
+      "change": "Plan-change reading",
+      "net": "Net requirements",
+      "shortage": "The shortage call"
+    },
+    "chain": {
+      "plan": "The full planning run"
+    },
+    "fault": {
+      "fault-unit": "The shortage call on bad data: a unit with no factor",
+      "clean-unit": "The shortage call beside a unit with no factor, repaired",
+      "fault-loop": "The shortage call on bad data: a bill that loops",
+      "clean-loop": "The shortage call beside a bill that loops, repaired",
+      "fault-missing": "The shortage call on bad data: an item not on the list",
+      "clean-missing": "The shortage call beside an item not on the list, repaired",
+      "fault-kind": "The shortage call on bad data: a kind the data contradicts",
+      "clean-kind": "The shortage call beside a kind the data contradicts, repaired"
+    }
+  },
+  "spend": {
+    "text": "$1.29",
+    "runs": 10,
+    "calls": 412,
+    "lanes": {
+      "paid-base": {
+        "spent": "$0.35",
+        "runs": 2,
+        "calls": 252
+      },
+      "paid-hard": {
+        "spent": "$0.93",
+        "runs": 8,
+        "calls": 160
+      }
+    }
+  },
+  "example": {
+    "set": "base",
+    "model": "openai/gpt-6-luna",
+    "task": "shortage-small-public-1",
+    "name": "GPT-6 Luna",
+    "day": "2026-12-02",
+    "kind": "The shortage call",
+    "size": "small",
+    "plant": "1710",
+    "weeks": [
+      "2027-02-08",
+      "2027-02-15",
+      "2027-02-22"
+    ],
+    "traps": [
+      "phantom",
+      "uom",
+      "validity",
+      "negative"
+    ],
+    "items": [
+      {
+        "id": "FG-1",
+        "desc": "Pump set, 2 kW",
+        "kind": "FG",
+        "unit": "EA"
+      },
+      {
+        "id": "FG-2",
+        "desc": "Compressor skid",
+        "kind": "FG",
+        "unit": "EA"
+      },
+      {
+        "id": "ASM-1",
+        "desc": "Base plate assembly",
+        "kind": "ASM",
+        "unit": "EA",
+        "onHand": 1
+      },
+      {
+        "id": "ASM-2",
+        "desc": "Frame weldment",
+        "kind": "ASM",
+        "unit": "EA",
+        "onHand": 0
+      },
+      {
+        "id": "PH-1",
+        "desc": "Hose kit (phantom)",
+        "kind": "PHANTOM",
+        "unit": "EA",
+        "onHand": 0
+      },
+      {
+        "id": "P-01",
+        "desc": "Cable tie",
+        "kind": "PURCH",
+        "unit": "EA",
+        "onHand": 383
+      },
+      {
+        "id": "P-02",
+        "desc": "Rating label",
+        "kind": "PURCH",
+        "unit": "EA",
+        "onHand": 158,
+        "conv": {
+          "BOX": 10
+        }
+      },
+      {
+        "id": "P-03",
+        "desc": "Rubber foot",
+        "kind": "PURCH",
+        "unit": "EA",
+        "onHand": 168
+      },
+      {
+        "id": "P-04",
+        "desc": "Hex nut M8",
+        "kind": "PURCH",
+        "unit": "EA",
+        "onHand": -24
+      },
+      {
+        "id": "P-05",
+        "desc": "O-ring 40 mm",
+        "kind": "PURCH",
+        "unit": "EA",
+        "onHand": 106
+      },
+      {
+        "id": "P-06",
+        "desc": "Washer M8",
+        "kind": "PURCH",
+        "unit": "EA",
+        "onHand": 112
+      },
+      {
+        "id": "P-07",
+        "desc": "Primer paint",
+        "kind": "PURCH",
+        "unit": "L",
+        "onHand": 4.8,
+        "conv": {
+          "ML": 0.001
+        }
+      },
+      {
+        "id": "P-08",
+        "desc": "O-ring 40 mm, revised",
+        "kind": "PURCH",
+        "unit": "EA",
+        "onHand": 13
+      }
+    ],
+    "bom": [
+      {
+        "parent": "ASM-1",
+        "pos": "0010",
+        "comp": "P-05",
+        "qty": 2,
+        "uom": "EA",
+        "to": "2027-02-22"
+      },
+      {
+        "parent": "ASM-1",
+        "pos": "0020",
+        "comp": "P-02",
+        "qty": 3,
+        "uom": "EA"
+      },
+      {
+        "parent": "ASM-2",
+        "pos": "0010",
+        "comp": "P-04",
+        "qty": 1,
+        "uom": "EA"
+      },
+      {
+        "parent": "ASM-2",
+        "pos": "0020",
+        "comp": "P-03",
+        "qty": 4,
+        "uom": "EA"
+      },
+      {
+        "parent": "ASM-2",
+        "pos": "0030",
+        "comp": "P-06",
+        "qty": 4,
+        "uom": "EA"
+      },
+      {
+        "parent": "PH-1",
+        "pos": "0010",
+        "comp": "P-07",
+        "qty": 150,
+        "uom": "ML"
+      },
+      {
+        "parent": "PH-1",
+        "pos": "0020",
+        "comp": "P-03",
+        "qty": 3,
+        "uom": "EA"
+      },
+      {
+        "parent": "FG-1",
+        "pos": "0010",
+        "comp": "P-01",
+        "qty": 5,
+        "uom": "EA"
+      },
+      {
+        "parent": "FG-1",
+        "pos": "0020",
+        "comp": "ASM-2",
+        "qty": 1,
+        "uom": "EA"
+      },
+      {
+        "parent": "FG-1",
+        "pos": "0030",
+        "comp": "P-03",
+        "qty": 2,
+        "uom": "EA"
+      },
+      {
+        "parent": "FG-2",
+        "pos": "0010",
+        "comp": "P-01",
+        "qty": 5,
+        "uom": "EA"
+      },
+      {
+        "parent": "FG-2",
+        "pos": "0020",
+        "comp": "ASM-1",
+        "qty": 1,
+        "uom": "EA"
+      },
+      {
+        "parent": "FG-2",
+        "pos": "0030",
+        "comp": "P-06",
+        "qty": 4,
+        "uom": "EA"
+      },
+      {
+        "parent": "FG-1",
+        "pos": "0040",
+        "comp": "PH-1",
+        "qty": 2,
+        "uom": "EA"
+      },
+      {
+        "parent": "ASM-1",
+        "pos": "0030",
+        "comp": "P-08",
+        "qty": 2,
+        "uom": "EA",
+        "from": "2027-02-23"
+      }
+    ],
+    "builds": [
+      {
+        "item": "FG-1",
+        "week": 1,
+        "qty": 5
+      },
+      {
+        "item": "FG-1",
+        "week": 2,
+        "qty": 10
+      },
+      {
+        "item": "FG-1",
+        "week": 3,
+        "qty": 25
+      },
+      {
+        "item": "FG-2",
+        "week": 1,
+        "qty": 20
+      },
+      {
+        "item": "FG-2",
+        "week": 2,
+        "qty": 15
+      },
+      {
+        "item": "FG-2",
+        "week": 3,
+        "qty": 10
+      }
+    ],
+    "receipts": [
+      {
+        "item": "ASM-2",
+        "week": 1,
+        "qty": 15
+      },
+      {
+        "item": "P-02",
+        "week": 2,
+        "qty": 10,
+        "uom": "BOX"
+      },
+      {
+        "item": "P-03",
+        "week": 3,
+        "qty": 126
+      },
+      {
+        "item": "P-07",
+        "week": 1,
+        "qty": 3.6
+      },
+      {
+        "item": "P-01",
+        "week": 3,
+        "qty": 128
+      }
+    ],
+    "question": "You are planning at a manufacturing plant. Work only from what is given here.\nHere is plant 1710's build plan for the next 3 weeks, with its bills of material, stock and open receipts. Which bought parts run short? For each, give the first week it runs short and its deepest shortfall over the 3 weeks.\n\nWeeks: week 1 starts Monday 2027-02-08; week 2 starts Monday 2027-02-15; week 3 starts Monday 2027-02-22.\n\nItems:\n- FG-1 Pump set, 2 kW: finished good, kept in EA\n- FG-2 Compressor skid: finished good, kept in EA\n- ASM-1 Base plate assembly: assembly built in-house, kept in EA, on hand 1 EA\n- ASM-2 Frame weldment: assembly built in-house, kept in EA, on hand 0 EA\n- PH-1 Hose kit (phantom): phantom assembly, never stocked, so its components are planned straight through it, kept in EA, on hand 0 EA\n- P-01 Cable tie: bought part, kept in EA, on hand 383 EA\n- P-02 Rating label: bought part, kept in EA (1 BOX = 10 EA), on hand 158 EA\n- P-03 Rubber foot: bought part, kept in EA, on hand 168 EA\n- P-04 Hex nut M8: bought part, kept in EA, on hand -24 EA\n- P-05 O-ring 40 mm: bought part, kept in EA, on hand 106 EA\n- P-06 Washer M8: bought part, kept in EA, on hand 112 EA\n- P-07 Primer paint: bought part, kept in L (1 ML = 0.001 L), on hand 4.8 L\n- P-08 O-ring 40 mm, revised: bought part, kept in EA, on hand 13 EA\n\nBills of material, each line per one of its parent:\n- each FG-1 takes: P-01 5 EA; ASM-2 1 EA; P-03 2 EA; PH-1 2 EA\n- each FG-2 takes: P-01 5 EA; ASM-1 1 EA; P-06 4 EA\n- each ASM-1 takes: P-05 2 EA (in force through 2027-02-22); P-02 3 EA; P-08 2 EA (in force from 2027-02-23)\n- each ASM-2 takes: P-04 1 EA; P-03 4 EA; P-06 4 EA\n- each PH-1 takes: P-07 150 ML; P-03 3 EA\n\nBuild plan:\n- FG-1: week 1 5, week 2 10, week 3 25\n- FG-2: week 1 20, week 2 15, week 3 10\n\nOpen receipts: ASM-2 week 1 15 EA; P-02 week 2 10 BOX; P-03 week 3 126 EA; P-07 week 1 3.6 L; P-01 week 3 128 EA.\n\nRules:\n- Work week by week. A bill line counts in a week only when it is in force on that week's Monday. Both ends of its dates count as in force.\n- Everything happens in the week of the build: there is no lead-time offset.\n- An assembly built in-house nets its stock as booked, which can be below zero, and its open receipts. Each week it builds whatever its requirement exceeds what it has available, and carries any rest forward. What it builds drives its components that same week.\n- A phantom carries no stock. Its requirement passes straight to its components that same week.\n- Convert every quantity into the component's own unit with the factor shown for it.\n- A bought part gets no new orders. Its balance is its stock on hand plus its receipts so far minus its requirements so far. It runs short from the first week that balance falls below zero, by the most negative balance over the weeks, given as a positive number.\n- List only the parts that run short.\n\nReply with JSON only, in exactly this shape: [{\"part\": \"P-03\", \"week\": 1, \"short\": 90}]",
+    "key": [
+      {
+        "part": "P-03",
+        "week": 3,
+        "short": 126
+      },
+      {
+        "part": "P-04",
+        "week": 1,
+        "short": 49
+      },
+      {
+        "part": "P-06",
+        "week": 2,
+        "short": 168
+      },
+      {
+        "part": "P-07",
+        "week": 3,
+        "short": 3.6
+      }
+    ],
+    "working": [
+      "Open receipt: ASM-2 15 EA in week 1.",
+      "Open receipt: P-02 10 BOX × 10 = 100 EA in week 2.",
+      "Open receipt: P-03 126 EA in week 3.",
+      "Open receipt: P-07 3.6 L in week 1.",
+      "Open receipt: P-01 128 EA in week 3.",
+      "FG-1 builds week 1 5, week 2 10, week 3 25.",
+      "FG-1 → P-01, 5 EA each: week 1 5 × 5 = 25, week 2 10 × 5 = 50, week 3 25 × 5 = 125.",
+      "FG-1 → ASM-2, 1 EA each: week 1 5 × 1 = 5, week 2 10 × 1 = 10, week 3 25 × 1 = 25.",
+      "FG-1 → P-03, 2 EA each: week 1 5 × 2 = 10, week 2 10 × 2 = 20, week 3 25 × 2 = 50.",
+      "FG-1 → PH-1, 2 EA each: week 1 5 × 2 = 10, week 2 10 × 2 = 20, week 3 25 × 2 = 50.",
+      "FG-2 builds week 1 20, week 2 15, week 3 10.",
+      "FG-2 → P-01, 5 EA each: week 1 20 × 5 = 100, week 2 15 × 5 = 75, week 3 10 × 5 = 50.",
+      "FG-2 → ASM-1, 1 EA each: week 1 20 × 1 = 20, week 2 15 × 1 = 15, week 3 10 × 1 = 10.",
+      "FG-2 → P-06, 4 EA each: week 1 20 × 4 = 80, week 2 15 × 4 = 60, week 3 10 × 4 = 40.",
+      "ASM-1 is an in-house assembly with 1 on hand: week 1 1 + 0 received against 20 needed, build 19, ending 0; week 2 0 + 0 received against 15 needed, build 15, ending 0; week 3 0 + 0 received against 10 needed, build 10, ending 0.",
+      "ASM-1 → P-05, 2 EA each: week 1 19 × 2 = 38, week 2 15 × 2 = 30, week 3 10 × 2 = 20. The line is in force through 2027-02-22.",
+      "ASM-1 → P-02, 3 EA each: week 1 19 × 3 = 57, week 2 15 × 3 = 45, week 3 10 × 3 = 30.",
+      "ASM-1 → P-08, 2 EA each: nothing in force. The line is in force from 2027-02-23, so it does not count in week 1 (2027-02-08), week 2 (2027-02-15), week 3 (2027-02-22).",
+      "ASM-2 is an in-house assembly with 0 on hand: week 1 0 + 15 received against 5 needed, build 0, ending 10; week 2 10 + 0 received against 10 needed, build 0, ending 0; week 3 0 + 0 received against 25 needed, build 25, ending 0.",
+      "ASM-2 → P-04, 1 EA each: week 3 25 × 1 = 25.",
+      "ASM-2 → P-03, 4 EA each: week 3 25 × 4 = 100.",
+      "ASM-2 → P-06, 4 EA each: week 3 25 × 4 = 100.",
+      "P-01, bought, 383 EA on hand: week 1 383 + 0 − 125 = 258; week 2 258 + 0 − 125 = 133; week 3 133 + 128 − 175 = 86. Never below zero: not short.",
+      "PH-1 is a phantom: it carries no stock, so its requirement week 1 10, week 2 20, week 3 50 passes straight to its components.",
+      "PH-1 → P-07, 0.15 L each (150 ML = 0.15 L): week 1 10 × 0.15 = 1.5, week 2 20 × 0.15 = 3, week 3 50 × 0.15 = 7.5.",
+      "PH-1 → P-03, 3 EA each: week 1 10 × 3 = 30, week 2 20 × 3 = 60, week 3 50 × 3 = 150.",
+      "P-02, bought, 158 EA on hand: week 1 158 + 0 − 57 = 101; week 2 101 + 100 − 45 = 156; week 3 156 + 0 − 30 = 126. Never below zero: not short.",
+      "P-03, bought, 168 EA on hand: week 1 168 + 0 − 40 = 128; week 2 128 + 0 − 80 = 48; week 3 48 + 126 − 300 = (−126). Short from week 3, by 126 EA at the deepest.",
+      "P-04, bought, −24 EA on hand: week 1 (−24) + 0 − 0 = (−24); week 2 (−24) + 0 − 0 = (−24); week 3 (−24) + 0 − 25 = (−49). Short from week 1, by 49 EA at the deepest.",
+      "P-05, bought, 106 EA on hand: week 1 106 + 0 − 38 = 68; week 2 68 + 0 − 30 = 38; week 3 38 + 0 − 20 = 18. Never below zero: not short.",
+      "P-06, bought, 112 EA on hand: week 1 112 + 0 − 80 = 32; week 2 32 + 0 − 60 = (−28); week 3 (−28) + 0 − 140 = (−168). Short from week 2, by 168 EA at the deepest.",
+      "P-07, bought, 4.8 L on hand: week 1 4.8 + 3.6 − 1.5 = 6.9; week 2 6.9 + 0 − 3 = 3.9; week 3 3.9 + 0 − 7.5 = (−3.6). Short from week 3, by 3.6 L at the deepest.",
+      "Short: P-03 from week 3 by 126; P-04 from week 1 by 49; P-06 from week 2 by 168; P-07 from week 3 by 3.6."
+    ],
+    "balances": [
+      {
+        "part": "P-01",
+        "unit": "EA",
+        "onHand": 383,
+        "weeks": [
+          {
+            "week": 1,
+            "start": 383,
+            "in": 0,
+            "out": 125,
+            "end": 258
+          },
+          {
+            "week": 2,
+            "start": 258,
+            "in": 0,
+            "out": 125,
+            "end": 133
+          },
+          {
+            "week": 3,
+            "start": 133,
+            "in": 128,
+            "out": 175,
+            "end": 86
+          }
+        ],
+        "short": null
+      },
+      {
+        "part": "P-02",
+        "unit": "EA",
+        "onHand": 158,
+        "weeks": [
+          {
+            "week": 1,
+            "start": 158,
+            "in": 0,
+            "out": 57,
+            "end": 101
+          },
+          {
+            "week": 2,
+            "start": 101,
+            "in": 100,
+            "out": 45,
+            "end": 156
+          },
+          {
+            "week": 3,
+            "start": 156,
+            "in": 0,
+            "out": 30,
+            "end": 126
+          }
+        ],
+        "short": null
+      },
+      {
+        "part": "P-03",
+        "unit": "EA",
+        "onHand": 168,
+        "weeks": [
+          {
+            "week": 1,
+            "start": 168,
+            "in": 0,
+            "out": 40,
+            "end": 128
+          },
+          {
+            "week": 2,
+            "start": 128,
+            "in": 0,
+            "out": 80,
+            "end": 48
+          },
+          {
+            "week": 3,
+            "start": 48,
+            "in": 126,
+            "out": 300,
+            "end": -126
+          }
+        ],
+        "short": {
+          "week": 3,
+          "by": 126
+        }
+      },
+      {
+        "part": "P-04",
+        "unit": "EA",
+        "onHand": -24,
+        "weeks": [
+          {
+            "week": 1,
+            "start": -24,
+            "in": 0,
+            "out": 0,
+            "end": -24
+          },
+          {
+            "week": 2,
+            "start": -24,
+            "in": 0,
+            "out": 0,
+            "end": -24
+          },
+          {
+            "week": 3,
+            "start": -24,
+            "in": 0,
+            "out": 25,
+            "end": -49
+          }
+        ],
+        "short": {
+          "week": 1,
+          "by": 49
+        }
+      },
+      {
+        "part": "P-05",
+        "unit": "EA",
+        "onHand": 106,
+        "weeks": [
+          {
+            "week": 1,
+            "start": 106,
+            "in": 0,
+            "out": 38,
+            "end": 68
+          },
+          {
+            "week": 2,
+            "start": 68,
+            "in": 0,
+            "out": 30,
+            "end": 38
+          },
+          {
+            "week": 3,
+            "start": 38,
+            "in": 0,
+            "out": 20,
+            "end": 18
+          }
+        ],
+        "short": null
+      },
+      {
+        "part": "P-06",
+        "unit": "EA",
+        "onHand": 112,
+        "weeks": [
+          {
+            "week": 1,
+            "start": 112,
+            "in": 0,
+            "out": 80,
+            "end": 32
+          },
+          {
+            "week": 2,
+            "start": 32,
+            "in": 0,
+            "out": 60,
+            "end": -28
+          },
+          {
+            "week": 3,
+            "start": -28,
+            "in": 0,
+            "out": 140,
+            "end": -168
+          }
+        ],
+        "short": {
+          "week": 2,
+          "by": 168
+        }
+      },
+      {
+        "part": "P-07",
+        "unit": "L",
+        "onHand": 4.8,
+        "weeks": [
+          {
+            "week": 1,
+            "start": 4.8,
+            "in": 3.6,
+            "out": 1.5,
+            "end": 6.9
+          },
+          {
+            "week": 2,
+            "start": 6.9,
+            "in": 0,
+            "out": 3,
+            "end": 3.9
+          },
+          {
+            "week": 3,
+            "start": 3.9,
+            "in": 0,
+            "out": 7.5,
+            "end": -3.6
+          }
+        ],
+        "short": {
+          "week": 3,
+          "by": 3.6
+        }
+      }
+    ],
+    "reply": "[{\"part\":\"P-03\",\"week\":3,\"short\":86},{\"part\":\"P-04\",\"week\":1,\"short\":39},{\"part\":\"P-06\",\"week\":2,\"short\":128},{\"part\":\"P-07\",\"week\":1,\"short\":111.6}]",
+    "score": "50%",
+    "notes": [
+      "part P-03: said week 3 short 86, the key has week 3 short 126",
+      "part P-04: said week 1 short 39, the key has week 1 short 49",
+      "part P-06: said week 2 short 128, the key has week 2 short 168",
+      "part P-07: said week 1 short 111.6, the key has week 3 short 3.6"
+    ]
+  },
+  "statements": {
+    "method": "Every model gets the same 36 questions: six kinds of planning call on invented plants of three sizes. Each reply is scored by code against an answer key worked out before any model was asked. A model is listed only when it answered every question, and I read every reply below full marks before it went up. A question was asked again only when the host cut the reply off at a length limit, sent back nothing, or the question had been reworded. No reply that had been scored was asked again.",
+    "alpha": "Some of these models are free alpha or preview releases, and any maker may change a model without notice. A later version of the same model may score differently, which is why each row carries a date.",
+    "endorsement": "No maker asked for these scores, saw them first, or endorses this lab. I chose the models. The free ones cost me nothing to run, and I paid to run the others.",
+    "written": "Every reply shown was written by the model, not by me.",
+    "measures": "This measures the bare model answering from the question alone. A maker's own agent, with its tools, is what the Floor test measures.",
+    "paidCost": "Running the paid models for this page cost me $1.29 in all.",
+    "ceiling": "The top score sits at the ceiling of this question set: GPT-6.2 Sol answered 36 of 36 at full marks. A set this easy can no longer tell the strongest models apart. The harder questions on this page were built to."
+  }
+}
