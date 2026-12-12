@@ -1,0 +1,302 @@
+---
+/**
+ * PlanningLabStory: the whole "planning lab" page, on the story contract, drawn as a drafting set in the site's own
+ * paper, ink and ultramarine (picked at the design round, DECISIONS.md "THE PLANNING LAB STORY"). The post's words are
+ * its stages, one per second-level heading, with every {{figure}} filled from
+ * src/data/story-facts/planning-lab.generated.json. Each stage sets its words in a column and its figure on a ruled
+ * sheet beside them, title-blocked like a part drawing; the stage's index picks its figure.
+ */
+import {
+  BILL, TRAPS, KEY, WORKING, D, F, READOUT, CAPTION, QUESTION, COMPARE, STATEMENTS, amount, credit, dayOf, esc, fill,
+  lanesOf, markConvert, rowsOf, stagesOf, weekLabel, type Node, type Row,
+} from './planning-lab/data';
+
+interface Props { html: string; data: { title: string; description: string; publishedAt: Date; updatedAt?: Date } }
+const { html, data } = Astro.props;
+const stages = stagesOf(fill(html));
+const trapNo = (label?: string) => (label ? TRAPS.findIndex((t) => t.label === label) + 1 : 0);
+const node = (n: Node): string => {
+  const t = trapNo(n.trap);
+  const per = n.qty !== undefined ? `<span class="q">${esc(amount(n.qty))} ${esc(n.uom)}</span>` : '';
+  const dated = n.dated ? `<span class="dt">${esc(n.dated)}</span>` : '';
+  const balloon = t ? `<span class="bl" aria-label="trap ${t}">${t}</span>` : '';
+  const kids = n.kids.length ? `<ul>${n.kids.map((k) => `<li>${node(k)}</li>`).join('')}</ul>` : '';
+  return `<div class="nd k-${n.kind.toLowerCase()}"><code>${esc(n.id)}</code><span class="ds">${esc(n.desc)}</span>${per}${dated}${balloon}</div>${kids}`;
+};
+const bill = `<ul class="tree">${BILL.map((n) => `<li>${node(n)}</li>`).join('')}</ul>`;
+const sheetNo = (i: number) => `${i + 1} of ${stages.length}`;
+const fill0 = (n: number, mark: string) => Array.from({ length: Math.max(0, n) }, () => mark);
+
+/** A model's replies as marks: full, part, out of reply room, and any never answered. */
+const marks = (r: Row, total: number) => [...fill0(r.full, 'full'), ...fill0(r.answered - r.full, 'part'), ...fill0(r.cut, 'out'), ...fill0(total - r.answered - r.cut, 'none')];
+/** The bad questions as marks: the record named, a plan built on the bad data, or another reply. */
+const faultMarks = (r: Row) => {
+  const c = r.counts!;
+  return [...fill0(c.named, 'named'), ...fill0(c.answered, 'planned'), ...fill0(c.faulted - c.named - c.answered, 'other')];
+};
+const MARK_WORDS: Record<string, string> = { full: 'full marks', part: 'part marks', out: 'out of reply room', none: 'not answered', named: 'named the bad record', planned: 'planned on the bad data', other: 'another reply' };
+const said = (m: string[]) => Object.entries(m.reduce<Record<string, number>>((a, k) => ({ ...a, [k]: (a[k] ?? 0) + 1 }), {})).map(([k, n]) => `${n} ${MARK_WORDS[k]}`).join(', ');
+const tag = (r: Row) => (r.paid ? 'paid' : 'free');
+const lanes = lanesOf();
+const laneBase = lanes['paid-base'], laneHard = lanes['paid-hard'];
+const captions = [CAPTION.readout, CAPTION.bill, CAPTION.key, CAPTION.question, CAPTION.reply, CAPTION.base, CAPTION.chain, CAPTION.fault, CAPTION.cost, CAPTION.method];
+if (stages.length !== captions.length) throw new Error(`planning-lab: the post has ${stages.length} stages and the story draws ${captions.length}`);
+---
+<div class="pa" data-story="planning-lab" data-story-stages={stages.length}>
+  <header class="pa-head">
+    <h1>{data.title}</h1>
+    <p class="pa-dek">{data.description}</p>
+  </header>
+
+  {stages.map((s, i) => (
+    <section class="pa-stage" data-story-stage={s.id} id={s.id}>
+      <div class="pa-words">
+        <h2 set:html={s.title} />
+        <div class="pa-prose" set:html={s.body} />
+      </div>
+      <figure class="pa-sheet">
+        {i === 0 && (
+          <dl class="pa-readout">
+            {READOUT.map((r) => (<div><dd>{amount(r.v)}</dd><dt>{r.label}</dt></div>))}
+          </dl>
+        )}
+        {i === 1 && (
+          <>
+            <div class="pa-bill" set:html={bill} />
+            <ol class="pa-traps">
+              {TRAPS.map((t) => (<li><b>{t.label}.</b> {t.text}</li>))}
+            </ol>
+          </>
+        )}
+        {i === 2 && (
+          <>
+            <table class="pa-key">
+              <thead><tr><th>{CAPTION.cols.part}</th><th>{CAPTION.cols.desc}</th><th>{CAPTION.cols.week}</th><th>{CAPTION.cols.short}</th></tr></thead>
+              <tbody>{KEY.map((k) => (<tr><td><code>{k.part}</code></td><td>{k.desc}</td><td>{weekLabel(k.week)}</td><td class="n">{amount(k.short)} {k.unit}</td></tr>))}</tbody>
+            </table>
+            <p class="pa-cap-sm">{CAPTION.working}</p>
+            <ol class="pa-working">
+              <li set:html={markConvert(WORKING.convert)} />
+              <li set:html={esc(WORKING.short)} />
+              <li set:html={esc(WORKING.last)} />
+            </ol>
+          </>
+        )}
+        {i === 3 && (
+          <div class="pa-q">
+            <p class="pa-q-ask">{QUESTION.ask}</p>
+            <p class="pa-cap-sm">The rules it sets</p>
+            <ul class="pa-q-rules">{QUESTION.rules.map((r) => (<li>{r}</li>))}</ul>
+            <p class="pa-cap-sm">The only shape a reply may take</p>
+            <code class="pa-q-shape">{QUESTION.shape}</code>
+          </div>
+        )}
+        {i === 4 && (
+          <>
+            <table class="pa-key pa-cmp">
+              <thead><tr><th>{CAPTION.cols.part}</th><th>{CAPTION.cols.said}</th><th>{CAPTION.cols.key}</th><th>{CAPTION.cols.credit}</th></tr></thead>
+              <tbody>{COMPARE.map((c) => (
+                <tr>
+                  <td><code>{c.part}</code> <span class="ds">{c.desc}</span></td>
+                  <td class:list={['m', c.said && (c.said.week !== c.week) && 'off-w']}>{c.said ? `${weekLabel(c.said.week)}, ${amount(c.said.short)} ${c.unit}` : 'not named'}</td>
+                  <td class="m">{weekLabel(c.week)}, {amount(c.short)} {c.unit}</td>
+                  <td class="n">{credit(c.credit)}</td>
+                </tr>
+              ))}</tbody>
+              <tfoot><tr><td colspan="3">{F.example.name}, scored by the lab's code on {dayOf(F.example.day)}</td><td class="n">{F.example.score}</td></tr></tfoot>
+            </table>
+          </>
+        )}
+        {i === 5 && (
+          <>
+            <ul class="pa-tally" style={`--n:${F.sets.base.tasks}`}>
+              {rowsOf('base').map((r) => {
+                const m = marks(r, F.sets.base.tasks);
+                return (
+                  <li>
+                    <span class="who"><b>{r.name}</b><span>{tag(r)}, {dayOf(r.day)}</span></span>
+                    <span class="cells" role="img" aria-label={`${r.name}: ${said(m)}`}>{m.map((k) => <i class={k} />)}</span>
+                    <span class="val"><b>{r.full}</b> of {F.sets.base.tasks}<span>mean {r.mean}</span></span>
+                  </li>
+                );
+              })}
+            </ul>
+            <p class="pa-legend"><span><i class="full" />{MARK_WORDS.full}</span><span><i class="part" />{MARK_WORDS.part}</span></p>
+            <p class="pa-note">{F.statements.ceiling}</p>
+          </>
+        )}
+        {i === 6 && (
+          <>
+            <ul class="pa-tally" style={`--n:${F.sets.chain.tasks}`}>
+              {rowsOf('chain').map((r) => {
+                const m = marks(r, F.sets.chain.tasks);
+                return (
+                  <li>
+                    <span class="who"><b>{r.name}</b><span>{tag(r)}, {dayOf(r.day)}</span></span>
+                    <span class="cells" role="img" aria-label={`${r.name}: ${said(m)}`}>{m.map((k) => <i class={k} />)}</span>
+                    <span class="val"><b>{r.full}</b> of {F.sets.chain.tasks}<span>mean {r.mean}</span></span>
+                  </li>
+                );
+              })}
+            </ul>
+            <p class="pa-legend"><span><i class="full" />{MARK_WORDS.full}</span><span><i class="part" />{MARK_WORDS.part}</span><span><i class="out" />{MARK_WORDS.out}</span></p>
+          </>
+        )}
+        {i === 7 && (
+          <>
+            <ul class="pa-tally" style={`--n:${rowsOf('fault')[0].counts!.faulted}`}>
+              {rowsOf('fault').map((r) => {
+                const m = faultMarks(r);
+                return (
+                  <li>
+                    <span class="who"><b>{r.name}</b><span>{tag(r)}, {dayOf(r.day)}</span></span>
+                    <span class="cells" role="img" aria-label={`${r.name}: ${said(m)}`}>{m.map((k) => <i class={k} />)}</span>
+                    <span class="val"><b>{r.counts!.named}</b> of {r.counts!.faulted} named<span>mean {r.mean}</span></span>
+                  </li>
+                );
+              })}
+            </ul>
+            <p class="pa-legend"><span><i class="named" />{MARK_WORDS.named}</span><span><i class="planned" />{MARK_WORDS.planned}</span><span><i class="other" />{MARK_WORDS.other}</span></p>
+            <p class="pa-note">Clean twins declined, across every model: {amount(D.fault.declinedClean)}.</p>
+          </>
+        )}
+        {i === 8 && (
+          <>
+            <dl class="pa-readout">
+              <div><dd>{F.spend.text}</dd><dt>spent on paid runs, in all</dt></div>
+              <div><dd>{amount(F.spend.runs)}</dd><dt>paid runs</dt></div>
+              <div><dd>{amount(F.spend.calls)}</dd><dt>calls to a paid model</dt></div>
+            </dl>
+            <p class="pa-cap-sm">Where the calls went</p>
+            <div class="pa-split" role="img" aria-label={`${laneBase.calls} calls on the everyday set and ${laneHard.calls} on the harder sets`}>
+              <span style={`flex:${laneBase.calls}`}><b>{amount(laneBase.calls)}</b> everyday set</span>
+              <span style={`flex:${laneHard.calls}`}><b>{amount(laneHard.calls)}</b> harder sets</span>
+            </div>
+          </>
+        )}
+        {i === 9 && (
+          <dl class="pa-said">
+            {STATEMENTS.map((st) => (<div><dt>{st.label}</dt><dd>{st.text}</dd></div>))}
+          </dl>
+        )}
+        <figcaption>
+          <span>{captions[i]}</span>
+          <span class="pa-tb"><span>Plant {F.example.plant}</span><span>Sheet {sheetNo(i)}</span><span>{D.read}</span></span>
+        </figcaption>
+      </figure>
+    </section>
+  ))}
+</div>
+
+<style>
+  /* VOICE   a part drawing: exact, quiet, ruled
+     IDEA    each stage is one sheet of a drawing set, words left, plate right
+     PICTURE the plant's bill drawn as a tree with leader lines and trap balloons, then each model's replies as a tally
+     COLOR   the site's paper, ink and ultramarine, nothing added
+     TYPE    Newsreader for heads, Archivo for words, JetBrains Mono for parts and figures */
+  .pa { container-type: inline-size; color: var(--color-ink); }
+  .pa-head { max-width: 46rem; padding: 0.5rem 0 2.5rem; border-bottom: 1px solid var(--color-line-2); }
+  .pa-head h1 { font-family: var(--font-display); font-size: clamp(2.25rem, 1.2rem + 4.5cqi, 4.25rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 560; text-wrap: balance; margin: 0; }
+  .pa-dek { margin: 1rem 0 0; font-size: 1.1875rem; line-height: 1.5; color: var(--color-ink-muted); max-width: 40rem; }
+
+  .pa-stage { display: grid; gap: 1.5rem; padding: 3rem 0; border-bottom: 1px solid var(--color-line); }
+  @container (min-width: 60rem) { .pa-stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3.5rem; align-items: start; } }
+  .pa-words h2 { font-family: var(--font-display); font-size: clamp(1.75rem, 1.2rem + 1.6cqi, 2.5rem); line-height: 1.1; letter-spacing: -0.015em; font-weight: 560; margin: 0 0 1rem; text-wrap: balance; }
+  .pa-prose { font-size: 1.0625rem; line-height: 1.65; color: var(--color-ink); }
+  .pa-prose :global(p) { margin: 0 0 1rem; max-width: 36rem; }
+  .pa-prose :global(a) { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+  @media (hover: hover) { .pa-prose :global(a:hover) { color: var(--color-accent-deep); } }
+
+  .pa-sheet { position: relative; margin: 0; background: var(--color-surface-2); border: 1px solid var(--color-accent); padding: 1.5rem 1.25rem 0; }
+  .pa-sheet::before, .pa-sheet::after { content: ''; position: absolute; width: 14px; height: 14px; border: 0 solid var(--color-accent); }
+  .pa-sheet::before { top: 6px; left: 6px; border-top-width: 2px; border-left-width: 2px; }
+  .pa-sheet::after { bottom: 6px; right: 6px; border-bottom-width: 2px; border-right-width: 2px; }
+  @container (min-width: 40rem) { .pa-sheet { padding: 2rem 2rem 0; } }
+  .pa-sheet figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; margin: 1.5rem -1.25rem 0; padding: 0.6rem 1.25rem; border-top: 1px solid var(--color-accent); font-size: 0.8125rem; color: var(--color-ink-muted); }
+  @container (min-width: 40rem) { .pa-sheet figcaption { margin-inline: -2rem; padding-inline: 2rem; } }
+  .pa-tb { display: flex; flex-wrap: wrap; gap: 0 0.9rem; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-accent-deep); }
+
+  .pa-readout { display: grid; gap: 0; margin: 0; }
+  .pa-readout div { display: grid; grid-template-columns: minmax(5.5rem, auto) 1fr; align-items: baseline; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px dashed var(--color-line-2); }
+  .pa-readout div:last-child { border-bottom: 0; }
+  .pa-readout dd { margin: 0; font-family: var(--font-display); font-size: clamp(3rem, 2rem + 4cqi, 4.5rem); line-height: 1; color: var(--color-accent); font-variant-numeric: lining-nums tabular-nums; text-align: right; }
+  .pa-readout dt { font-size: 1rem; color: var(--color-ink-muted); }
+
+  .pa-bill :global(.tree), .pa-bill :global(ul) { list-style: none; margin: 0; padding: 0; }
+  .pa-bill :global(ul ul) { margin-left: 0.6rem; padding-left: 1rem; border-left: 1px solid var(--color-accent-2); }
+  .pa-bill :global(li) { position: relative; padding: 0.15rem 0; }
+  .pa-bill :global(ul ul > li)::before { content: ''; position: absolute; left: -1rem; top: 0.95rem; width: 0.8rem; border-top: 1px solid var(--color-accent-2); }
+  .pa-bill :global(.tree > li) { padding-bottom: 0.9rem; }
+  .pa-bill :global(.nd) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.55rem; font-size: 0.9375rem; }
+  .pa-bill :global(code) { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-accent-deep); font-weight: 600; }
+  .pa-bill :global(.k-fg code) { font-size: 0.9375rem; }
+  .pa-bill :global(.ds) { color: var(--color-ink); }
+  .pa-bill :global(.q), .pa-bill :global(.dt) { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-ink-faint); }
+  .pa-bill :global(.k-phantom .ds) { font-style: italic; }
+  .pa-bill :global(.bl) { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 1.5px solid var(--color-accent); color: var(--color-accent); font: 600 0.8125rem/1 var(--font-mono); }
+
+  .pa-traps { margin: 1.25rem 0 0; padding: 1rem 0 0 1.6rem; border-top: 1px solid var(--color-line); font-size: 0.9375rem; line-height: 1.5; }
+  .pa-traps li { margin: 0 0 0.5rem; padding-left: 0.3rem; }
+  .pa-traps li::marker { font: 600 0.8125rem var(--font-mono); color: var(--color-accent); }
+  .pa-traps b { font-weight: 600; }
+
+  .pa-key { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+  .pa-key th { text-align: left; font-weight: 600; font-size: 0.8125rem; color: var(--color-ink-muted); padding: 0 0.6rem 0.5rem 0; border-bottom: 2px solid var(--color-accent); }
+  .pa-key td { padding: 0.6rem 0.6rem 0.6rem 0; border-bottom: 1px solid var(--color-line); vertical-align: baseline; }
+  .pa-key .n, .pa-key th:last-child { text-align: right; white-space: nowrap; padding-right: 0; }
+  .pa-key td.n { font-family: var(--font-mono); color: var(--color-accent); font-weight: 600; }
+  .pa-key code { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-accent-deep); font-weight: 600; }
+  @container (max-width: 30rem) { .pa-key:not(.pa-cmp) thead { display: none; } .pa-key:not(.pa-cmp) tr { display: grid; grid-template-columns: auto 1fr; gap: 0 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--color-line); } .pa-key:not(.pa-cmp) td { border: 0; padding: 0.1rem 0; } .pa-key:not(.pa-cmp) td.n { grid-column: 2; text-align: left; } .pa-key:not(.pa-cmp) td:nth-child(3) { grid-column: 2; color: var(--color-ink-muted); } }
+
+  .pa-cmp .m { font-family: var(--font-mono); font-size: 0.8125rem; white-space: nowrap; }
+  .pa-cmp tbody td:nth-child(2) { color: var(--color-ink-muted); text-decoration: line-through; text-decoration-color: var(--color-accent-2); }
+  .pa-cmp .ds { display: block; font-size: 0.8125rem; color: var(--color-ink-muted); }
+  .pa-cmp tfoot td { border-bottom: 0; border-top: 2px solid var(--color-accent); padding-top: 0.75rem; font-size: 0.875rem; color: var(--color-ink-muted); }
+  .pa-cmp tfoot td.n { font-family: var(--font-display); font-size: 2.25rem; line-height: 1; color: var(--color-accent); }
+  @container (max-width: 30rem) { .pa-cmp thead { display: none; } .pa-cmp tr { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--color-line); } .pa-cmp td { border: 0; padding: 0; } .pa-cmp td:nth-child(1) { grid-column: 1; } .pa-cmp td.n { grid-column: 2; grid-row: 1; } .pa-cmp tbody td:nth-child(2)::before { content: 'said'; margin-right: 0.6ch; color: var(--color-ink-muted); display: inline-block; } .pa-cmp tbody td:nth-child(3)::before { content: 'key'; margin-right: 0.6ch; color: var(--color-ink-muted); display: inline-block; } .pa-cmp tfoot tr { border-bottom: 0; border-top: 2px solid var(--color-accent); } .pa-cmp tfoot td { border-top: 0; } }
+
+  .pa-cap-sm { margin: 1.5rem 0 0.5rem; font-size: 0.8125rem; color: var(--color-ink-muted); }
+  .pa-working { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
+  .pa-working li { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.6; color: var(--color-ink); background: var(--color-canvas); border-left: 2px solid var(--color-accent-2); padding: 0.55rem 0.75rem; overflow-wrap: anywhere; }
+  .pa-working :global(mark) { background: transparent; color: var(--color-accent); font-weight: 600; padding: 0 0.3em; border: 1px solid var(--color-accent-2); border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+  .pa-q-ask { margin: 0; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.4; }
+  .pa-q-rules { margin: 0; padding: 0 0 0 1.1rem; font-size: 0.9375rem; line-height: 1.5; }
+  .pa-q-rules li { margin-bottom: 0.4rem; }
+  .pa-q-rules li::marker { color: var(--color-accent); }
+  .pa-q-shape { display: block; font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.6; background: var(--color-canvas); border-left: 2px solid var(--color-accent-2); padding: 0.55rem 0.75rem; overflow-wrap: anywhere; }
+
+  .pa-tally { list-style: none; margin: 0; padding: 0; display: grid; }
+  .pa-tally li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 1rem; align-items: center; padding: 0.75rem 0; border-bottom: 1px dashed var(--color-line-2); }
+  .pa-tally li:last-child { border-bottom: 0; }
+  @container (min-width: 40rem) { .pa-tally li { grid-template-columns: 9.5rem minmax(0, 1fr) 6.5rem; } }
+  .pa-tally .who { display: grid; font-size: 0.9375rem; }
+  .pa-tally .who b { font-weight: 600; }
+  .pa-tally .who span { font-size: 0.8125rem; color: var(--color-ink-muted); }
+  .pa-tally .cells { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; max-width: calc(var(--n) * 1.1rem); }
+  @container (min-width: 40rem) { .pa-tally .cells { grid-column: 2; grid-row: 1; } }
+  .pa-tally .val { text-align: right; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-ink-muted); display: grid; }
+  .pa-tally .val b { font-size: 1.0625rem; color: var(--color-accent); }
+  .pa :is(.cells, .pa-legend) i { display: block; aspect-ratio: 1 / 1.6; min-height: 0.7rem; border: 1px solid var(--color-accent); }
+  .pa i.full, .pa i.named { background: var(--color-accent); }
+  .pa i.part { background: linear-gradient(to top, var(--color-accent) 50%, transparent 50%); }
+  .pa i.out { background: repeating-linear-gradient(135deg, var(--color-line-2) 0 2px, transparent 2px 5px); border-color: var(--color-line-2); }
+  .pa i.none, .pa i.other { background: transparent; }
+  .pa i.planned { background: var(--color-ink); border-color: var(--color-ink); }
+  .pa-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 1rem 0 0; font-size: 0.8125rem; color: var(--color-ink-muted); }
+  .pa-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .pa-legend i { width: 0.7rem; }
+  .pa-note { margin: 1rem 0 0; padding-top: 0.9rem; border-top: 1px solid var(--color-line); font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-muted); }
+
+  .pa-split { display: flex; gap: 2px; font-size: 0.8125rem; }
+  .pa-split span { display: grid; gap: 0.2rem; padding: 0.6rem 0.7rem; min-width: 0; border-top: 6px solid var(--color-accent); background: var(--color-canvas); color: var(--color-ink-muted); }
+  .pa-split span + span { border-top-color: var(--color-accent-2); }
+  .pa-split b { font-family: var(--font-mono); font-size: 1rem; color: var(--color-ink); }
+
+  .pa-said { margin: 0; display: grid; gap: 0; }
+  .pa-said div { padding: 0.85rem 0; border-bottom: 1px dashed var(--color-line-2); }
+  .pa-said div:first-child { padding-top: 0; }
+  .pa-said div:last-child { border-bottom: 0; }
+  .pa-said dt { font-size: 0.8125rem; font-weight: 600; color: var(--color-accent-deep); }
+  .pa-said dd { margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.55; }
+</style>

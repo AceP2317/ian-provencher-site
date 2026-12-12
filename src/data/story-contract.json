@@ -1,0 +1,10 @@
+{
+  "_comment": "THE STORY CONTRACT (DECISIONS.md, the planning lab story). A story post's root element carries data-story and data-story-stages, and each of its stages carries data-story-stage, whatever it looks like. scripts/walk-stories.mjs walks any story by that markup, scripts/check-story-facts.mjs traces every number in its post and component to src/data/story-facts/<slug>.generated.json, and the blog schema refuses a story post with no share image. The four stories below came before the contract and are held by the checks they were built with. Read by the schema, the walk and the facts check, so the list is written once.",
+  "older": {
+    "plan-mode": "intent-lock",
+    "completion-meter": "completion-meter",
+    "plan-to-proof": "plan-to-proof",
+    "hud": "hud"
+  },
+  "olderReason": "These four came before the story contract and keep their own checks: story-figures.mjs traces their figures and the frame and flowchart walks drive them. None has a share image of its own. Each adopts the share-image rule and a facts snapshot at its next edit, when its id comes off this list."
+}
