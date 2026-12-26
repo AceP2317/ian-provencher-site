@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2026-12-25T00:29:25.363Z",
+  "source": "Command Center OS + site tool records + the estate scheduled jobs (public-safe export)",
+  "counts": {
+    "tools": 60,
+    "architectures": 11,
+    "cronRunning": 35,
+    "cronUndescribed": 0
+  }
+}
