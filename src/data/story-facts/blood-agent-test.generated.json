@@ -1,0 +1,39 @@
+{
+ "made_by": "lab/write.py in blood-agent-lab",
+ "seconds": {
+  "large": [
+   24,
+   80,
+   139
+  ],
+  "small": [
+   36,
+   134,
+   222
+  ]
+ },
+ "seconds_to_first_right": {
+  "large": [
+   20,
+   36,
+   76
+  ],
+  "small": [
+   25,
+   98,
+   124
+  ]
+ },
+ "list_price_usd": {
+  "large": [
+   0.0939,
+   0.6847,
+   0.5569
+  ],
+  "small": [
+   0.0055,
+   0.034,
+   0.0427
+  ]
+ }
+}
